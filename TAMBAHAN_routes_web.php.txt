@@ -1,0 +1,29 @@
+// ============================================================
+//  TEMPEL BAGIAN INI DI PALING BAWAH FILE routes/web.php
+//  (jangan hapus route lama milikmu / jangan timpa file web.php)
+//  Cukup tempel semua baris di bawah ini, tidak perlu "use" di atas
+// ============================================================
+
+// ---------- PERTEMUAN 15 ----------
+// Latihan: halaman konsumen API Mahasiswa
+Route::get('/client-mahasiswa', function () {
+    return view('client_mahasiswa');
+});
+
+// Tugas: halaman konsumen API Katalog Buku
+Route::get('/perpus/katalog-api', function () {
+    return view('perpus_katalog_api');
+});
+
+// ---------- PERTEMUAN 16 ----------
+// Latihan: Kalkulator IP (Error Handling, Debugging, Testing)
+Route::prefix('uji-nilai')->group(function () {
+    Route::get('/', [\App\Http\Controllers\NilaiAkademikController::class, 'index']);
+    Route::get('/hitung/{nim}', [\App\Http\Controllers\NilaiAkademikController::class, 'hitungIp']);
+});
+
+// Tugas: Modul Denda E-Perpustakaan
+Route::prefix('perpus/denda')->group(function () {
+    Route::get('/', [\App\Http\Controllers\PerpusDendaController::class, 'index']);
+    Route::get('/hitung/{kode}', [\App\Http\Controllers\PerpusDendaController::class, 'hitung']);
+});
