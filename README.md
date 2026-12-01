@@ -9,8 +9,8 @@ error handling & testing, laporan (PDF/Excel), serta version control dengan Git 
 | Keterangan | Isi |
 |---|---|
 | Nama | Dimas Satrio Wicaksono |
-| NIM | [ISI NIM KAMU] |
-| Mata Kuliah | Pemrograman Web Lanjut |
+| NIM | 231011400611 |
+| Mata Kuliah | Pemrograman Web 2 |
 
 ## Fitur per Pertemuan
 
