@@ -1,0 +1,10 @@
+TAMBAHAN BERANDA (resources/views/welcome.blade.php)
+=====================================================
+Zip ini sengaja TIDAK menimpa welcome.blade.php supaya perbaikan UI dari P18
+(fitur-perbaikan-ui) tidak hilang. Tambahkan blok di bawah ini secara manual,
+tepat di atas baris <div style="text-align:center;margin-top:25px ...> :
+
+    <h3>Pertemuan 19 - Keamanan Web (XSS &amp; SQL Injection)</h3>
+    <ul>
+        <li><a href="{{ url('/lab-keamanan') }}">Lab Keamanan Web (Anti-XSS &amp; Anti-SQLi)</a> (Latihan)</li>
+    </ul>

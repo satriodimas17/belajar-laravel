@@ -60,6 +60,11 @@
         <li><a href="{{ url('/perpus/laporan') }}">Laporan Data Buku E-Perpustakaan</a> (Tugas)</li>
     </ul>
 
+    <h3>Pertemuan 19 - Keamanan Web (XSS &amp; SQL Injection)</h3>
+    <ul>
+        <li><a href="{{ url('/lab-keamanan') }}">Lab Keamanan Web (Anti-XSS &amp; Anti-SQLi)</a> (Latihan)</li>
+    </ul>
+
     <div style="text-align:center;margin-top:25px;font-size:12px;color:#888;">Dibuat oleh <b>Dimas Satrio Wicaksono</b></div>
 </div>
 </body>

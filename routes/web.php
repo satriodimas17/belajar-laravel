@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Routing P13 (MVC), P14 (Autentikasi + Role), P15 (Client API), P16 (Testing) & P17 (Laporan)
+ * Routing P13 (MVC), P14 (Autentikasi + Role), P15 (Client API), P16 (Testing), P17 (Laporan) & P19 (Keamanan)
  * Nama    : Dimas Satrio Wicaksono
  * Proyek  : belajar-laravel (Pemrograman Web Lanjut)
  */
@@ -15,6 +15,7 @@ use App\Http\Controllers\NilaiAkademikController;
 use App\Http\Controllers\PerpusDendaController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PerpusLaporanController;
+use App\Http\Controllers\KeamananController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -105,4 +106,10 @@ Route::prefix('perpus/laporan')->group(function () {
     Route::get('/', [PerpusLaporanController::class, 'index']);
     Route::get('/pdf', [PerpusLaporanController::class, 'exportPdf']);
     Route::get('/excel', [PerpusLaporanController::class, 'exportExcel']);
+});
+
+/* ===== PERTEMUAN 19 : Latihan Laboratorium Uji Keamanan Web (XSS & SQL Injection) ===== */
+Route::prefix('lab-keamanan')->group(function () {
+    Route::get('/', [KeamananController::class, 'index']);
+    Route::post('/komentar', [KeamananController::class, 'simpanKomentar']);
 });

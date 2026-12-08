@@ -1,0 +1,12 @@
+PERINTAH GIT P19 (jalankan di folder proyek, setelah semua tes lulus)
+=====================================================================
+git status -s
+git checkout -b fitur-audit-keamanan
+git add .
+git commit -m "Audit keamanan XSS dan SQL Injection"
+git checkout main
+git merge fitur-audit-keamanan
+git push origin main
+git log --oneline --graph --decorate
+
+(Kalau tidak mau memakai cabang, cukup: git add . lalu git commit -m "..." lalu git push)

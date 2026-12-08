@@ -39,6 +39,15 @@ class PerpusLaporanController extends Controller
         return in_array($status, self::FILTER_VALID, true) ? $status : 'Semua';
     }
 
+    // P19 (Audit Keamanan): cegah CSV/Formula Injection. Sel teks yang diawali
+    // = + - @ akan dianggap rumus oleh Excel, jadi diberi awalan tanda petik.
+    private function amanCsv($nilai): string
+    {
+        $teks = (string) $nilai;
+
+        return preg_match('/^[=+\-@\t\r]/', $teks) ? "'" . $teks : $teks;
+    }
+
     // Rekapitulasi ringkasan untuk baris total
     private function hitungRekap($buku): array
     {
@@ -112,9 +121,9 @@ class PerpusLaporanController extends Controller
             foreach ($buku as $row) {
                 fputcsv($handle, [
                     $no++,
-                    $row->kode_buku,
-                    $row->judul_buku,
-                    $row->penulis,
+                    $this->amanCsv($row->kode_buku),
+                    $this->amanCsv($row->judul_buku),
+                    $this->amanCsv($row->penulis),
                     $row->stok,
                     $row->stok > 0 ? 'Tersedia' : 'Habis',
                 ], ';');

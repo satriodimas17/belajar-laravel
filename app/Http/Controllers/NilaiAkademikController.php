@@ -52,7 +52,8 @@ class NilaiAkademikController extends Controller
         $mhs = $this->data_mahasiswa[$nim];
 
         // 2. Debugging: tambahkan ?debug=1 di URL untuk memeriksa data mentah
-        if ($request->query('debug') == '1') {
+        // P19: mode debug dimatikan di production (mencegah Information Disclosure)
+        if (!app()->isProduction() && $request->query('debug') == '1') {
             dd([
                 'INFO_DEBUG' => 'Memeriksa isi data mentah sebelum dihitung',
                 'nim' => $nim,

@@ -13,6 +13,19 @@ use Barryvdh\DomPDF\Facade\Pdf;
 
 class LaporanController extends Controller
 {
+    // P19 (Audit Keamanan): whitelist filter. Input URL tidak boleh masuk
+    // mentah ke nama file, header HTTP, maupun isi dokumen.
+    private const KATEGORI_VALID = ['Semua', 'Pemasukan', 'Pengeluaran'];
+
+    private function ambilKategori(Request $request): string
+    {
+        $kategori = $request->query('kategori', 'Semua');
+
+        return is_string($kategori) && in_array($kategori, self::KATEGORI_VALID, true)
+            ? $kategori
+            : 'Semua';
+    }
+
     // Data sumber simulasi transaksi kas himpunan mahasiswa
     private function ambilDataTransaksi($kategori = 'Semua')
     {
@@ -58,7 +71,7 @@ class LaporanController extends Controller
     // 1. Halaman Utama Laporan di Web (/laporan)
     public function index(Request $request)
     {
-        $kategori  = $request->query('kategori', 'Semua');
+        $kategori  = $this->ambilKategori($request);
         $transaksi = $this->ambilDataTransaksi($kategori);
         $rekap     = $this->hitungRekap($transaksi);
 
@@ -72,7 +85,7 @@ class LaporanController extends Controller
     // 2. Export ke Format PDF menggunakan DomPDF (/laporan/pdf)
     public function exportPdf(Request $request)
     {
-        $kategori  = $request->query('kategori', 'Semua');
+        $kategori  = $this->ambilKategori($request);
         $mode      = $request->query('mode', 'download'); // 'download' atau 'stream'
         $transaksi = $this->ambilDataTransaksi($kategori);
         $rekap     = $this->hitungRekap($transaksi);
@@ -98,7 +111,7 @@ class LaporanController extends Controller
     // 3. Export ke Format Excel / CSV (/laporan/excel)
     public function exportExcel(Request $request)
     {
-        $kategori  = $request->query('kategori', 'Semua');
+        $kategori  = $this->ambilKategori($request);
         $transaksi = $this->ambilDataTransaksi($kategori);
         $rekap     = $this->hitungRekap($transaksi);
 

@@ -65,7 +65,8 @@ class PerpusDendaController extends Controller
         $p = $this->data_peminjaman[$kode];
 
         // DEBUGGING: buka URL dengan ?debug=1 untuk melihat data mentah
-        if ($request->query('debug') == '1') {
+        // P19: mode debug dimatikan di production (mencegah Information Disclosure)
+        if (!app()->isProduction() && $request->query('debug') == '1') {
             dd([
                 'INFO_DEBUG' => 'Memeriksa data mentah sebelum denda dihitung',
                 'kode'       => $kode,
